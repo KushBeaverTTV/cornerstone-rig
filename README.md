@@ -7,6 +7,14 @@ streaming host, a voice wake word, audio, a storage mount, a cloud drive, and th
 power profile. A row appears only when its device or service is found on this
 machine, so a laptop with none of them sees a short panel.
 
+## Screenshots
+
+<img src="assets/screenshots/panel.png" alt="The Cornerstone Rig panel listing power profile, wake word, LAN Mouse, audio and mounts" width="330">
+
+The panel on the author's desktop: power profile, wake word, LAN Mouse, audio and mounts.
+
+Taken on the author's Omarchy desktop with real data.
+
 ## What it does
 
 - **Bar icon**: a gear with a status dot when something it watches needs attention:

@@ -14,7 +14,7 @@ machine, so a laptop with none of them sees a short panel.
   also lit when Sunshine is live or LAN Mouse is paused.
 - **Panel rows**, each with its state and one action:
   - Power profile (only where `powerprofilesctl` works): cycles the profile.
-  - Jarvis Wake Word (only with the `cornerstone-jarvis` user service): turns the wake word on or off.
+  - Jarvis Wake Word (only when the `cornerstone-jarvis` user service is installed and running or enabled): turns the wake word on or off.
   - LAN Mouse (only with a `lan-mouse` unit or command): starts or pauses it.
   - Sunshine Stream Host (only with a `sunshine` unit or command): starts or stops it.
   - Elgato Wave:3 audio (only when the device is seen on ALSA or USB, or a reset
@@ -22,7 +22,7 @@ machine, so a laptop with none of them sees a short panel.
   - PipeWire Audio Graph: restarts PipeWire and WirePlumber.
   - Storage mount (only when the mount is configured or present): remounts it through
     a `cornerstone-storage` user service, if you have one.
-  - OneDrive Mount (only with a `onedrive-mount` user service): restarts it.
+  - OneDrive Mount (only when the `onedrive-mount` user service is installed): restarts it.
 - **Clicks and keys**: left click opens the panel. Right click pauses or resumes LAN
   Mouse, or cycles the power profile on machines without LAN Mouse. In the panel, `j`
   and `k` move, Enter acts, and `l`, `s`, `p` run LAN Mouse, Sunshine and the power

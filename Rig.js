@@ -38,6 +38,8 @@ function parseState(text) {
     lanMouseGuard: d.lanMouseGuard === true,
     sunshine: d.sunshine === true,
     storageMounted: d.storageMounted === true,
+    storagePath: String(d.storagePath || "").slice(0, 120),
+    storageRemountUnit: d.storageRemountUnit === true,
     onedrive: d.onedrive === true,
     wave3Alsa: d.wave3Alsa === true,
     wave3Usb: d.wave3Usb === true,
@@ -55,12 +57,17 @@ function nextPowerProfile(current) {
   return order[(i < 0 ? 1 : i + 1) % order.length]
 }
 
+// The storage row is named after the mount it watches (CORNERSTONE_RIG_STORAGE).
+function storageLabel(s) {
+  return (s && s.storagePath) ? s.storagePath : "Storage mount"
+}
+
 function issues(s) {
   if (!s) return []
   var cap = parseCapabilities(s.capabilities)
   var out = []
   if (cap.wave3 && !s.wave3Alsa) out.push("Wave:3 audio missing")
-  if (cap.storage && !s.storageMounted) out.push("/mnt/storage unmounted")
+  if (cap.storage && !s.storageMounted) out.push(storageLabel(s) + " unmounted")
   if (cap.onedrive && !s.onedrive) out.push("OneDrive offline")
   return out
 }
@@ -119,7 +126,7 @@ function visibleRows(st) {
   }
   if (cap.storage) {
     rows.push({
-      id: "storage", glyph: "󰋊", label: "/mnt/storage",
+      id: "storage", glyph: "󰋊", label: storageLabel(s),
       status: s.storageMounted ? "mounted" : "unmounted",
       ok: !!s.storageMounted, bad: !s.storageMounted,
       action: "remount"

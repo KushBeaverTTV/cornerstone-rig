@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "author": "Kush Beaver Productionz",
   "license": "MIT",
-  "description": "One bar panel for your hardware & streaming rig: LAN Mouse, Sunshine, Elgato Wave:3 USB recovery, PipeWire restart, /mnt/storage, and OneDrive.",
+  "description": "One bar panel for optional desktop hardware and services: LAN Mouse, Sunshine, an audio device reset, PipeWire restart, a storage mount and OneDrive. Rows appear only when found.",
   "kinds": [
     "service",
     "bar-widget"
@@ -17,7 +17,7 @@
   },
   "barWidget": {
     "displayName": "Cornerstone Rig",
-    "description": "LAN Mouse, Sunshine, Elgato Wave:3 recovery, and storage health in one panel.",
+    "description": "LAN Mouse, Sunshine, audio device reset, storage and OneDrive status in one panel. Rows appear only when the device or service is found.",
     "category": "System",
     "aliases": [
       "rig",

@@ -33,4 +33,17 @@ assert.equal(Rig.tooltip(laptop), "Rig · LAN Mouse ON · Power: balanced")
 assert.equal(Rig.nextPowerProfile("balanced"), "performance")
 assert.equal(Rig.nextPowerProfile("performance"), "power-saver")
 
+// Storage row is named after the configured mount, or a generic label
+const storage = Rig.parseState(JSON.stringify({
+  storagePath: "/srv/data", storageMounted: false, storageRemountUnit: false,
+  capabilities: { storage: true }
+}))
+assert.deepEqual(Rig.issues(storage), ["/srv/data unmounted"])
+assert.equal(Rig.visibleRows(storage).find(r => r.id === "storage").label, "/srv/data")
+assert.equal(storage.storageRemountUnit, false)
+
+const plainStorage = Rig.parseState(JSON.stringify({ storageMounted: false, capabilities: { storage: true } }))
+assert.deepEqual(Rig.issues(plainStorage), ["Storage mount unmounted"])
+assert.equal(Rig.visibleRows(plainStorage).find(r => r.id === "storage").label, "Storage mount")
+
 console.log("PASS cornerstone.rig unit tests")

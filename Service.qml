@@ -12,7 +12,8 @@ Item {
   property var shell: null
   readonly property string pluginId: "cornerstone.rig"
   readonly property string probePath: Qt.resolvedUrl("bin/rig-state.py").toString().replace(/^file:\/\//, "")
-  readonly property string elgatoResetScript: Quickshell.env("HOME") + "/Work/reset-elgato-usb.sh"
+  // Optional: a script that resets the Elgato Wave:3 USB device (see README).
+  readonly property string elgatoResetScript: Quickshell.env("CORNERSTONE_RIG_ELGATO_RESET") || ""
 
   property var state: ({
     deviceName: "", lanMouse: false, lanMouseGuard: false, sunshine: false,
@@ -57,7 +58,15 @@ Item {
       "Audio restarted", "PipeWire & WirePlumber reloaded", "󰕾", "accent"])
   }
 
+  function notSetUp(title, hint) {
+    Quickshell.execDetached(["omarchy-shell", "dynamic-island", "toast", title, hint, "󰀦", "dim"])
+  }
+
   function resetElgatoWave3() {
+    if (!elgatoResetScript) {
+      notSetUp("USB reset not set up", "Set CORNERSTONE_RIG_ELGATO_RESET to a reset script")
+      return
+    }
     // Runs in a visible interactive terminal so sudo can prompt cleanly.
     Quickshell.execDetached(["omarchy-launch-tui", "sh", "-c",
       'sudo "$1"; echo ""; read -r -p "Press Enter to close..." _', "sh", elgatoResetScript])
@@ -69,6 +78,10 @@ Item {
   }
 
   function restartStorage() {
+    if (!state.storageRemountUnit) {
+      notSetUp("Remount not set up", "No cornerstone-storage user service was found")
+      return
+    }
     run(["systemctl", "--user", "restart", "cornerstone-storage.service"])
   }
 

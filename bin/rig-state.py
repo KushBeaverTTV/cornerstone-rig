@@ -18,6 +18,12 @@ HOME = os.path.expanduser("~")
 USER_UNIT_DIR = os.path.join(HOME, ".config/systemd/user")
 UNIT_DIRS = (USER_UNIT_DIR, "/etc/systemd/user", "/usr/lib/systemd/user")
 
+# Optional settings, read from the environment (see README).
+# CORNERSTONE_RIG_STORAGE: the mount the storage row watches.
+# CORNERSTONE_RIG_ELGATO_RESET: a script that resets the Elgato Wave:3 USB device.
+STORAGE_PATH = os.environ.get("CORNERSTONE_RIG_STORAGE", "/mnt/storage") or "/mnt/storage"
+ELGATO_RESET_SCRIPT = os.environ.get("CORNERSTONE_RIG_ELGATO_RESET", "")
+
 
 def read_text(path):
     try:
@@ -74,9 +80,9 @@ def has_wave3_usb():
 
 def has_storage_configured():
     return (
-        os.path.ismount("/mnt/storage")
-        or os.path.isdir("/mnt/storage")
-        or "/mnt/storage" in read_text("/etc/fstab")
+        os.path.ismount(STORAGE_PATH)
+        or os.path.isdir(STORAGE_PATH)
+        or STORAGE_PATH in read_text("/etc/fstab")
     )
 
 
@@ -123,8 +129,9 @@ def jarvis_flags(active):
 def main():
     wave3_alsa = has_wave3_alsa()
     wave3_usb = has_wave3_usb()
-    wave3_present = wave3_alsa or wave3_usb or os.path.exists(os.path.join(HOME, "Work/reset-elgato-usb.sh"))
+    wave3_present = wave3_alsa or wave3_usb or (bool(ELGATO_RESET_SCRIPT) and os.path.exists(ELGATO_RESET_SCRIPT))
     storage_present = has_storage_configured()
+    storage_remount_unit = unit_exists("cornerstone-storage")
     onedrive_present = unit_exists("onedrive-mount")
     lan_mouse_present = unit_exists("lan-mouse") or bool(shutil.which("lan-mouse"))
     sunshine_present = unit_exists("sunshine") or bool(shutil.which("sunshine"))
@@ -150,7 +157,9 @@ def main():
         "lanMouse": active.get("lan-mouse", False),
         "lanMouseGuard": active.get("lan-mouse-guard", False),
         "sunshine": active.get("sunshine", False),
-        "storageMounted": os.path.ismount("/mnt/storage") if storage_present else False,
+        "storagePath": STORAGE_PATH,
+        "storageRemountUnit": storage_remount_unit,
+        "storageMounted": os.path.ismount(STORAGE_PATH) if storage_present else False,
         "onedrive": active.get("onedrive-mount", False),
         "wave3Alsa": wave3_alsa,
         "wave3Usb": wave3_usb,
